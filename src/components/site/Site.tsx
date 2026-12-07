@@ -16,23 +16,32 @@ export function SiteShell({ children }: { children: ReactNode }) {
   );
 }
 
-/** Small pill label that opens a section. */
-export function Label({ children, className = 'bg-blue-50 text-blue-700' }: { children: ReactNode; className?: string }) {
+/** Small coloured eyebrow that opens a section. Pass a text colour class. */
+export function Label({ children, className = 'text-blue-600' }: { children: ReactNode; className?: string }) {
+  // Older call sites pass pill classes (bg-*, shadow-*); only the text colour is kept.
+  const tone = className.split(' ').filter(token => token.startsWith('text-')).join(' ') || 'text-blue-600';
+  return <p className={`sx-eyebrow ${tone}`}>{children}</p>;
+}
+
+/** The moving colour field behind heroes. */
+export function Aurora({ fade = true, full = false }: { fade?: boolean; full?: boolean }) {
   return (
-    <p className={`sx-label inline-flex items-center gap-2 rounded-full px-3.5 py-2 ${className}`}>
-      <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-      {children}
-    </p>
+    <div className={`sx-aurora ${full ? 'sx-aurora-full' : ''}`} aria-hidden="true">
+      <div className="sx-aurora-band"><i /><i /><i /><i /></div>
+      {fade && <div className="sx-aurora-fade" />}
+    </div>
   );
 }
 
-/** Centred section heading used above grids. */
+/** Section heading: eyebrow, large title and an optional lead, left aligned on a wide measure. */
 export function SectionHeading({ label, labelClass, title, lead }: { label: string; labelClass?: string; title: ReactNode; lead?: ReactNode }) {
   return (
-    <Reveal className="mx-auto max-w-3xl text-center">
-      <Label className={labelClass}>{label}</Label>
-      <h2 className="mt-5 text-4xl leading-[1.08] sm:text-5xl">{title}</h2>
-      {lead && <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-600">{lead}</p>}
+    <Reveal className="grid gap-x-16 gap-y-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+      <div>
+        <Label className={labelClass}>{label}</Label>
+        <h2 className="sx-h2 mt-4">{title}</h2>
+      </div>
+      {lead && <p className="max-w-xl text-lg leading-8 text-slate-600 lg:pb-2">{lead}</p>}
     </Reveal>
   );
 }
@@ -54,19 +63,20 @@ interface PageHeroProps {
 /** Light, colourful hero used on every inner page: copy on the left, framed glass render on the right. */
 export function PageHero({ label, title, lead, image = '/images/company/digital-ecosystem.webp', imagePosition = 'center', wash, badge, children }: PageHeroProps) {
   return (
-    <section className={`relative isolate overflow-hidden pt-[72px] ${wash ? `bg-gradient-to-br ${wash}` : 'sx-mesh'}`}>
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 sm:pb-24 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+    <section className={`relative isolate overflow-hidden pt-[72px] ${wash ? `bg-gradient-to-br ${wash}` : 'bg-white'}`}>
+      {!wash && <div className="absolute inset-0 -z-10"><Aurora /></div>}
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <Reveal>
-          <Label className="bg-white text-blue-700 shadow-sm">{label}</Label>
-          <h1 className="mt-6 text-[2.5rem] leading-[1.05] sm:text-6xl">{title}</h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">{lead}</p>
+          <Label className="text-blue-600">{label}</Label>
+          <h1 className="mt-5 text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[4.25rem]">{title}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-700 sm:text-xl sm:leading-9">{lead}</p>
           {children && <div className="mt-9 flex flex-wrap gap-3">{children}</div>}
         </Reveal>
         <Reveal direction="left" delay={100} className="relative">
-          <div className="overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-40px_rgba(37,99,235,0.7)] ring-1 ring-white/70">
+          <div className="overflow-hidden rounded-[2rem] shadow-[0_50px_90px_-40px_rgba(49,46,129,0.75)] ring-1 ring-white/70">
             <img src={image} alt="" className="sx-render aspect-[4/3] w-full object-cover" style={{ objectPosition: imagePosition }} />
           </div>
-          {badge && <div className="sx-glass sx-float absolute -bottom-5 left-4 rounded-2xl px-5 py-4 sm:-left-6">{badge}</div>}
+          {badge && <div className="sx-panel sx-float absolute -bottom-5 left-4 px-5 py-4 sm:-left-6">{badge}</div>}
         </Reveal>
       </div>
     </section>
@@ -107,12 +117,12 @@ export function CtaBand({
   href = '/contact',
 }: CtaBandProps) {
   return (
-    <section className="bg-white px-5 py-16 sm:px-8 sm:py-24">
-      <Reveal className="sx-vivid relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] px-7 py-16 text-center text-white sm:px-16 sm:py-20">
-        <div className="sx-dots absolute inset-0 -z-10" aria-hidden="true" />
-        <h2 className="mx-auto max-w-3xl text-4xl leading-[1.08] !text-white sm:text-5xl">{title}</h2>
-        <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-white/85">{lead}</p>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+    <section className="relative isolate overflow-hidden bg-white">
+      <div className="absolute inset-0 -z-10"><Aurora fade={false} full /></div>
+      <Reveal className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-36">
+        <h2 className="sx-display max-w-4xl !text-white drop-shadow-[0_2px_20px_rgba(49,46,129,0.35)]">{title}</h2>
+        <p className="mt-7 max-w-xl text-xl leading-9 text-white/90">{lead}</p>
+        <div className="mt-10 flex flex-wrap items-center gap-3">
           <Link to={href} className="sx-btn sx-btn-white">{action} <ArrowRight className="h-4 w-4" /></Link>
           <a href="mailto:info@synapvex.com" className="sx-btn sx-btn-onvivid">info@synapvex.com</a>
         </div>

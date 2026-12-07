@@ -23,8 +23,7 @@ const linkClass = 'text-sm text-slate-600 transition-colors hover:text-blue-700'
 
 export default function PublicFooter() {
   return (
-    <footer className="relative bg-[#f4f6ff] font-sans text-slate-600">
-      <div className="h-1.5 bg-gradient-to-r from-blue-600 via-violet-600 to-pink-500" aria-hidden="true" />
+    <footer className="relative overflow-hidden bg-white font-sans text-slate-600">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-12 py-16 lg:grid-cols-[1.3fr_2fr] lg:py-20">
           <div>
@@ -85,6 +84,9 @@ export default function PublicFooter() {
           </nav>
         </div>
       </div>
+      <p className="sx-gradient-text pointer-events-none -mb-[0.22em] select-none whitespace-nowrap text-center font-grotesk text-[23vw] font-semibold leading-none tracking-[-0.06em] opacity-90" aria-hidden="true">
+        SynapVex
+      </p>
     </footer>
   );
 }

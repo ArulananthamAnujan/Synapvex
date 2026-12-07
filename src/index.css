@@ -1537,3 +1537,94 @@ a.sx-card:hover {
 @media (prefers-reduced-motion: reduce) {
   .sx-render, .sx-float, .sx-float-late { animation: none; }
 }
+
+/* ---- Signature aurora: a skewed, slowly moving colour field ---- */
+.sx-aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sx-aurora-band {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: -42%;
+  height: 128%;
+  overflow: hidden;
+  transform: skewY(-8deg);
+  transform-origin: 0 0;
+  background: linear-gradient(105deg, #c7d2fe 0%, #818cf8 22%, #7c3aed 42%, #ec4899 64%, #fb923c 82%, #fbbf24 100%);
+}
+.sx-aurora-band i {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.9;
+  animation: sx-aurora-move 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.sx-aurora-band i:nth-child(1) { width: 46%; height: 70%; left: 30%; top: 20%; background: #2563eb; }
+.sx-aurora-band i:nth-child(2) { width: 38%; height: 60%; left: 62%; top: 10%; background: #f472b6; animation-duration: 23s; animation-delay: -6s; }
+.sx-aurora-band i:nth-child(3) { width: 34%; height: 55%; left: 48%; top: 52%; background: #22d3ee; animation-duration: 27s; animation-delay: -11s; }
+.sx-aurora-band i:nth-child(4) { width: 30%; height: 50%; left: 80%; top: 45%; background: #fbbf24; animation-duration: 21s; animation-delay: -3s; }
+@keyframes sx-aurora-move {
+  0%   { transform: translate3d(-8%, -6%, 0) scale(1); }
+  50%  { transform: translate3d(10%, 8%, 0) scale(1.18); }
+  100% { transform: translate3d(-4%, 12%, 0) scale(0.95); }
+}
+/* Full-bleed variant for closing bands: no skew, colour edge to edge. */
+.sx-aurora-full .sx-aurora-band { left: 0; right: 0; top: 0; height: 100%; transform: none; background: linear-gradient(105deg, #2563eb 0%, #6d28d9 38%, #db2777 72%, #f59e0b 100%); }
+.sx-aurora-full .sx-aurora-band i { opacity: 0.7; }
+
+/* Keeps the left of the hero calm so dark headline text stays readable. */
+.sx-aurora-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.94) 26%, rgba(255, 255, 255, 0.55) 46%, rgba(255, 255, 255, 0) 66%);
+}
+@media (max-width: 1023px) {
+  .sx-aurora-fade { background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.8) 55%, rgba(255, 255, 255, 0.2) 100%); }
+}
+
+.sx-display {
+  font-size: clamp(2.9rem, 7.2vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.sx-h2 {
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.sx-eyebrow {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* Interface panels used in the hero illustration. */
+.sx-panel {
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 4px rgba(16, 26, 58, 0.06), 0 30px 60px -20px rgba(49, 46, 129, 0.45), 0 18px 36px -18px rgba(16, 26, 58, 0.3);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.sx-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.sx-marquee-track { display: flex; width: max-content; animation: sx-marquee 38s linear infinite; }
+.sx-marquee:hover .sx-marquee-track { animation-play-state: paused; }
+@keyframes sx-marquee { to { transform: translateX(-50%); } }
+
+/* Bento tile */
+.sx-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sx-tile:hover { transform: translateY(-3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-aurora-band i, .sx-marquee-track { animation: none; }
+}
