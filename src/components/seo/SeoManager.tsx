@@ -1,18 +1,23 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { SERVICES } from '../../lib/services';
 
-const DEFAULT_DESCRIPTION = 'SynapVex builds digital products and provides software, cloud, cybersecurity, infrastructure and managed technology services.';
+const DEFAULT_DESCRIPTION = 'SynapVex runs, secures and modernises technology for organisations: managed IT, cybersecurity, cloud, networking, AI advisory and software.';
 const PUBLIC_META: Record<string, { title: string; description: string }> = {
-  '/': { title: 'SynapVex Technologies | Digital Products & Technology Services', description: DEFAULT_DESCRIPTION },
-  '/products': { title: 'Digital Products | SynapVex Technologies', description: 'Explore practical digital products from SynapVex, built to improve learning and business operations.' },
+  '/': { title: 'SynapVex Technologies | Managed IT, Cybersecurity, Cloud & AI', description: DEFAULT_DESCRIPTION },
+  '/services': { title: 'Services | SynapVex Technologies', description: 'Managed IT, cybersecurity, networking, cloud, AI advisory and software from one accountable team.' },
+  ...Object.fromEntries(SERVICES.map(service => [
+    `/services/${service.slug}`,
+    { title: `${service.name} | SynapVex Technologies`, description: service.summary },
+  ])),
+  '/academy': { title: 'SynapVex Technology Academy | Technology & AI Learning', description: 'Subscription technology and AI learning for teams, taught by practitioners.' },
+  '/products': { title: 'Products | SynapVex Technologies', description: 'Software SynapVex builds and operates: SynapVex Learn, SynapVex PTE and SynapVex CRM.' },
   '/products/learn': { title: 'SynapVex Learn | AI-Powered Learning Platform', description: 'Create, deliver and manage engaging online learning with AI-assisted course tools.' },
   '/courses': { title: 'Online Courses | SynapVex Learn', description: 'Browse online courses from independent educators and organisations using SynapVex Learn.' },
   '/teach': { title: 'Teach Online | SynapVex Learn', description: 'Build courses, assessments and learning materials with an AI-assisted teaching workspace.' },
   '/teach/register': { title: 'Create Your Educator Account | SynapVex Learn', description: 'Start creating and delivering online courses with SynapVex Learn.' },
-  '/about': { title: 'About SynapVex Technologies', description: 'Learn about SynapVex Technologies, our capabilities and our approach to dependable digital delivery.' },
-  '/our-mission': { title: 'Our Mission | SynapVex Technologies', description: 'Discover the mission and principles guiding SynapVex products and technology services.' },
-  '/contact': { title: 'Contact SynapVex Technologies', description: 'Contact the SynapVex team about products, learning solutions or technology services.' },
-  '/book-online': { title: 'Book a Consultation | SynapVex Technologies', description: 'Book a conversation with SynapVex about your product or technology needs.' },
+  '/about': { title: 'About SynapVex Technologies', description: 'Who SynapVex is, why we exist and the principles behind every engagement.' },
+  '/contact': { title: 'Contact SynapVex Technologies', description: 'Contact SynapVex about managed IT, security, cloud, AI, software or the Technology Academy.' },
   '/verify': { title: 'Verify a Certificate | SynapVex Learn', description: 'Verify the authenticity of a SynapVex Learn course certificate.' },
   '/privacy': { title: 'Privacy Policy | SynapVex', description: 'Read the SynapVex privacy policy.' },
   '/terms': { title: 'Terms of Service | SynapVex', description: 'Read the SynapVex terms of service.' },

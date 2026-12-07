@@ -5,6 +5,23 @@ export default {
   theme: {
     extend: {
       colors: {
+        ink: {
+          950: '#040a16',
+          900: '#07101f',
+          800: '#0b182c',
+          700: '#12233d',
+          600: '#1b3152',
+        },
+        paper: {
+          DEFAULT: '#f4f5f7',
+          dim: '#eaecf0',
+        },
+        brass: {
+          300: '#e3c98b',
+          400: '#d2b06a',
+          500: '#b8924a',
+          600: '#8f6d2f',
+        },
         navy: {
           50:  '#f0f4ff',
           100: '#e0e9ff',
@@ -102,6 +119,8 @@ export default {
       },
       fontFamily: {
         display: ['Fraunces', 'Georgia', 'serif'],
+        grotesk: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
         playfair: ['Fraunces', 'Georgia', 'serif'],
       },

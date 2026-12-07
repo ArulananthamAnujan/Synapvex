@@ -8,6 +8,7 @@ export const RESERVED_SLUGS = [
   'courses', 'course', 'about', 'contact', 'school', 'schools', 'dashboard',
   'settings', 'api', 'app', 'www', 'synapvex', 'maximus', 'support', 'help',
   'verify', 'teach', 'notifications', 'book-online', 'our-mission',
+  'services', 'academy', 'products',
 ];
 
 export function slugify(value: string): string {

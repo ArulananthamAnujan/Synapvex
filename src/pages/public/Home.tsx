@@ -1,163 +1,194 @@
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight, Briefcase, Cloud, Code2, Globe2, GraduationCap,
-  Layers3, LockKeyhole, Smartphone, Target, Workflow,
-} from 'lucide-react';
-import PublicHeader from '../../components/layout/PublicHeader';
-import PublicFooter from '../../components/layout/PublicFooter';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { CtaBand, Label, SiteShell } from '../../components/site/Site';
 import Reveal from '../../components/ui/Reveal';
 import { PRODUCTS } from '../../lib/products';
+import { LOCATIONS } from '../../lib/locations';
+import { ENGAGEMENT_STEPS, SERVICES } from '../../lib/services';
 
-const CAPABILITIES = [
-  { icon: Code2, title: 'Custom software', description: 'Business applications, SaaS products and connected systems.' },
-  { icon: Globe2, title: 'Digital platforms', description: 'Websites, commerce and responsive customer experiences.' },
-  { icon: Smartphone, title: 'Mobile products', description: 'Cross-platform applications built around real workflows.' },
-  { icon: Cloud, title: 'Cloud systems', description: 'Migration, infrastructure, backup and continuity.' },
-  { icon: LockKeyhole, title: 'Security & support', description: 'Protection, assessment and dependable managed support.' },
-  { icon: Briefcase, title: 'Advisory', description: 'Practical strategy, planning and transformation guidance.' },
+const PLATFORMS = [
+  'Microsoft 365', 'Google Workspace', 'Microsoft Azure', 'AWS',
+  'Entra ID', 'Intune', 'SharePoint', 'Teams', 'Essential Eight',
 ];
 
-const DELIVERY_STEPS = [
-  ['01', 'Understand', 'Clarify the problem, users and outcome.'],
-  ['02', 'Plan', 'Define scope, roadmap and approach.'],
-  ['03', 'Deliver', 'Build and test in focused stages.'],
-  ['04', 'Improve', 'Support, measure and strengthen.'],
-];
-
-const DIFFERENTIATORS = [
-  { icon: Layers3, title: 'Product-led', description: 'The discipline used for our own platforms.' },
-  { icon: Workflow, title: 'End to end', description: 'One connected delivery programme.' },
-  { icon: LockKeyhole, title: 'Resilient', description: 'Security and maintainability from day one.' },
-  { icon: Target, title: 'Commercial', description: 'Every decision tied to an outcome.' },
+const HERO_FACTS = [
+  { term: 'Offices', detail: LOCATIONS.map(location => location.city).join(' · ') },
+  { term: 'Practice areas', detail: 'IT · Security · Cloud · Network · AI · Software' },
+  { term: 'Our own products', detail: PRODUCTS.map(product => product.name.replace('SynapVex ', '')).join(' · ') },
 ];
 
 export default function Home() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#eef7fa] text-slate-950">
-      <PublicHeader />
+    <SiteShell>
+      {/* Hero */}
+      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink-950 pt-[72px] text-white">
+        <div className="absolute inset-0 -z-10" aria-hidden="true">
+          <img src="/images/company/digital-ecosystem.webp" alt="" className="sx-render h-full w-full object-cover object-[62%_50%] md:object-center" />
+          <div className="absolute inset-0 bg-ink-950/55 md:hidden" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/80 to-ink-950/5" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/70" />
+        </div>
 
-      <main className="compact-home">
-        <section className="compact-hero relative overflow-hidden pt-32 pb-8 sm:pt-40 sm:pb-14">
-          <div className="compact-home-orb compact-home-orb-a" />
-          <div className="compact-home-orb compact-home-orb-b" />
-          <img src="/images/company/digital-ecosystem.webp" alt="" aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 h-full w-[68%] object-cover object-center opacity-[0.11] mix-blend-multiply [mask-image:linear-gradient(to_left,black,transparent)]" />
-          <div className="relative mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-            <div className="compact-kicker">Technology products and delivery services</div>
-
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-7 sm:gap-6 lg:gap-12">
-              <Reveal className="compact-hero-copy">
-                <h1 className="font-display text-[2.05rem] font-semibold leading-[.98] tracking-[-.045em] text-[#102d48] sm:text-5xl lg:text-7xl">
-                  Technology, <span className="bg-gradient-to-r from-sky-800 via-sky-600 to-amber-500 bg-clip-text text-transparent">engineered forward.</span>
-                </h1>
-                <p className="mt-4 text-[11px] leading-5 text-slate-600 sm:mt-7 sm:text-base sm:leading-7">
-                  Digital products and dependable technology systems for organisations ready to modernise.
-                </p>
-                <div className="mt-5 flex flex-col gap-2 sm:mt-8 sm:flex-row">
-                  <Link to="/contact" className="compact-primary-action glass-touch">
-                    Discuss project <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                  <Link to="/products" className="compact-secondary-action glass-touch">
-                    All products
-                  </Link>
-                </div>
-              </Reveal>
-
-              <Reveal delay={80} className="min-w-0">
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <h2 className="font-display text-sm font-semibold text-[#102d48] sm:text-xl">Choose a platform</h2>
-                  <Link to="/products" className="hidden text-xs font-bold text-sky-700 sm:inline-flex">View all</Link>
-                </div>
-                <div className="space-y-2">
-                  {PRODUCTS.map(product => {
-                    const card = (
-                      <div className="compact-product-card group">
-                        <div className={`compact-product-icon bg-gradient-to-br ${product.gradient}`}>
-                          <product.icon className="h-4 w-4 text-white sm:h-5 sm:w-5" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <h3 className="truncate text-[11px] font-bold text-[#102d48] sm:text-sm">{product.name.replace('SynapVex ', '')}</h3>
-                          <p className="mt-0.5 hidden truncate text-[10px] text-slate-500 sm:block">{product.tagline}</p>
-                        </div>
-                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-sky-700/70 transition-transform group-hover:translate-x-0.5" />
-                      </div>
-                    );
-                    return product.href && product.external ? (
-                      <a key={product.key} href={product.href} target="_blank" rel="noopener noreferrer" className="block rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-400">{card}</a>
-                    ) : (
-                      <Link key={product.key} to={product.href || `/products#${product.key}`} className="block rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-400">{card}</Link>
-                    );
-                  })}
-                </div>
-              </Reveal>
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 py-16 sm:px-8">
+          <Reveal className="max-w-3xl">
+            <Label className="text-brass-300">SynapVex Technologies</Label>
+            <h1 className="mt-7 text-[2.75rem] leading-[1.02] sm:text-7xl lg:text-[5.25rem]">
+              Technology run by one accountable team.
+            </h1>
+            <p className="mt-8 max-w-xl text-lg leading-8 text-slate-300 sm:text-xl sm:leading-9">
+              We manage, secure and modernise the systems organisations depend on:
+              IT support, cybersecurity, cloud, networks, AI and software.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link to="/contact" className="sx-btn sx-btn-light">Talk to our team <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/services" className="sx-btn sx-btn-ghost">Explore services</Link>
             </div>
-          </div>
-        </section>
+          </Reveal>
+        </div>
 
-        <section className="px-3 py-3 sm:px-6 sm:py-6">
-          <Reveal className="compact-capability-band mx-auto max-w-7xl">
-            <div className="compact-section-intro">
-              <p className="compact-eyebrow">Core capabilities</p>
-              <h2 className="compact-section-title">One accountable technology partner.</h2>
-              <Link to="/about" className="compact-text-link">Explore services <ArrowRight className="h-3.5 w-3.5" /></Link>
-            </div>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {CAPABILITIES.map(capability => (
-                <Link key={capability.title} to="/about" className="compact-capability-card glass-touch">
-                  <capability.icon className="h-4 w-4 text-sky-700" />
-                  <div>
-                    <h3>{capability.title}</h3>
-                    <p>{capability.description}</p>
-                  </div>
-                </Link>
+        <div className="mx-auto w-full max-w-7xl px-5 pb-8 sm:px-8 sm:pb-10">
+          <Reveal delay={150}>
+            <dl className="sx-glass grid divide-y divide-white/10 rounded-2xl md:grid-cols-3 md:divide-x md:divide-y-0">
+              {HERO_FACTS.map(fact => (
+                <div key={fact.term} className="px-6 py-5">
+                  <dt className="sx-label text-slate-400">{fact.term}</dt>
+                  <dd className="mt-2 text-sm font-medium text-white sm:text-[0.9375rem]">{fact.detail}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </Reveal>
-        </section>
+        </div>
+      </section>
 
-        <section className="px-3 py-3 sm:px-6 sm:py-6">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 sm:gap-6">
-            <Reveal className="compact-lower-panel compact-delivery-panel">
-              <p className="compact-eyebrow">How we deliver</p>
-              <h2 className="compact-section-title">Structured delivery. Clear decisions.</h2>
-              <div className="mt-4 grid gap-2">
-                {DELIVERY_STEPS.map(([number, title, description]) => (
-                  <div key={number} className="compact-step">
-                    <span>{number}</span>
-                    <div><h3>{title}</h3><p>{description}</p></div>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
+      {/* Services */}
+      <section className="bg-paper py-24 sm:py-32">
+        <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <Reveal className="lg:sticky lg:top-32 lg:self-start">
+            <Label className="text-brass-600">What we do</Label>
+            <h2 className="mt-6 text-4xl leading-[1.08] sm:text-5xl">Six practice areas. One point of contact.</h2>
+            <p className="mt-6 max-w-md text-lg leading-8 text-slate-600">
+              Most organisations juggle a helpdesk provider, a security consultant, a cloud reseller and a developer.
+              We bring them under one roof, so nothing falls between suppliers.
+            </p>
+            <Link to="/services" className="sx-btn sx-btn-dark mt-9">All services <ArrowRight className="h-4 w-4" /></Link>
+          </Reveal>
 
-            <Reveal delay={80} className="compact-lower-panel compact-why-panel">
-              <p className="compact-eyebrow">Why SynapVex</p>
-              <h2 className="compact-section-title">Technical depth. Business focus.</h2>
-              <div className="mt-4 grid gap-2">
-                {DIFFERENTIATORS.map(item => (
-                  <div key={item.title} className="compact-proof">
-                    <item.icon className="h-4 w-4 text-sky-700" />
-                    <div><h3>{item.title}</h3><p>{item.description}</p></div>
+          <ul className="border-t border-ink-900/15">
+            {SERVICES.map((service, index) => (
+              <Reveal as="li" key={service.slug} delay={index * 50} className="border-b border-ink-900/15">
+                <Link to={`/services/${service.slug}`} className="group grid grid-cols-[auto_1fr_auto] items-start gap-5 py-7 sm:gap-7 sm:py-8">
+                  <service.icon className="mt-1 h-6 w-6 text-ink-600 transition-colors group-hover:text-brass-500" strokeWidth={1.5} />
+                  <span>
+                    <span className="block font-grotesk text-xl font-medium tracking-tight text-ink-900 sm:text-2xl">{service.name}</span>
+                    <span className="mt-2 block max-w-lg text-[0.9375rem] leading-7 text-slate-600">{service.summary}</span>
+                  </span>
+                  <ArrowUpRight className="mt-1.5 h-5 w-5 text-slate-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink-900" />
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Academy */}
+      <section className="bg-white py-24 sm:py-32">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+          <Reveal direction="right" className="relative overflow-hidden rounded-3xl bg-paper-dim">
+            <img src="/images/company/mission-compass.webp" alt="" className="aspect-[4/3] w-full object-cover" loading="lazy" />
+            <span className="sx-label absolute left-5 top-5 rounded-full bg-ink-950 px-3.5 py-2 text-white">New</span>
+          </Reveal>
+          <Reveal>
+            <Label className="text-brass-600">SynapVex Technology Academy</Label>
+            <h2 className="mt-6 text-4xl leading-[1.08] sm:text-5xl">Keep your people as current as your systems.</h2>
+            <p className="mt-6 text-lg leading-8 text-slate-600">
+              Our subscription learning service for teams. Practical training in AI, security awareness,
+              cloud and the modern workplace, taught by the people who do this work every day.
+            </p>
+            <Link to="/academy" className="sx-btn sx-btn-dark mt-9">About the Academy <ArrowRight className="h-4 w-4" /></Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Platforms */}
+      <section className="border-y border-ink-900/10 bg-paper py-14">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8 lg:flex-row lg:items-center lg:gap-12">
+          <p className="sx-label shrink-0 text-slate-500">Platforms and frameworks we work in</p>
+          <ul className="flex flex-wrap gap-x-7 gap-y-3">
+            {PLATFORMS.map(platform => (
+              <li key={platform} className="font-grotesk text-lg font-medium tracking-tight text-ink-700">{platform}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Products */}
+      <section className="relative isolate bg-ink-900 py-24 text-white sm:py-32">
+        <div className="sx-grid absolute inset-0 -z-10" aria-hidden="true" />
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <Label className="text-brass-300">Products</Label>
+              <h2 className="mt-6 text-4xl leading-[1.08] sm:text-5xl">We build and operate our own software.</h2>
+              <p className="mt-6 text-lg leading-8 text-slate-300">
+                It keeps us honest. The standards we apply to client work are the ones our own platforms have to live up to in production.
+              </p>
+            </div>
+            <Link to="/products" className="sx-btn sx-btn-ghost shrink-0 self-start lg:self-auto">All products <ArrowRight className="h-4 w-4" /></Link>
+          </Reveal>
+
+          <div className="mt-14 grid gap-5 lg:grid-cols-3">
+            {PRODUCTS.map((product, index) => {
+              const live = product.status === 'live';
+              const body = (
+                <>
+                  <div className="flex items-center justify-between">
+                    <product.icon className="h-7 w-7 text-brass-300" strokeWidth={1.5} />
+                    <span className={`sx-label flex items-center gap-2 ${live ? 'text-emerald-300' : 'text-slate-400'}`}>
+                      <span className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-emerald-400' : 'bg-slate-500'}`} />
+                      {live ? 'Live' : 'In development'}
+                    </span>
                   </div>
-                ))}
-              </div>
-            </Reveal>
+                  <h3 className="mt-10 text-2xl">{product.name}</h3>
+                  <p className="mt-3 text-[0.9375rem] leading-7 text-slate-300">{product.description}</p>
+                  <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white">
+                    {live ? 'Open product' : 'Ask about the roadmap'}
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </>
+              );
+              const className = 'sx-glass group flex h-full flex-col rounded-2xl p-7 transition-colors hover:border-white/30 sm:p-8';
+              return (
+                <Reveal key={product.key} delay={index * 80}>
+                  {live && product.href && product.external
+                    ? <a href={product.href} target="_blank" rel="noopener noreferrer" className={className}>{body}</a>
+                    : <Link to={live && product.href ? product.href : '/contact'} className={className}>{body}</Link>}
+                </Reveal>
+              );
+            })}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="px-3 pt-3 pb-5 sm:px-6 sm:pt-6 sm:pb-8">
-          <Reveal className="compact-cta mx-auto max-w-7xl">
-            <div>
-              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.16em] text-sky-200">
-                <GraduationCap className="h-4 w-4" /> Technology delivery
-              </div>
-              <h2>Turn your next priority into a clear plan.</h2>
-            </div>
-            <Link to="/contact" className="compact-cta-link glass-touch">Start a conversation <ArrowRight className="h-4 w-4" /></Link>
+      {/* How we work */}
+      <section className="bg-paper py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Reveal className="max-w-2xl">
+            <Label className="text-brass-600">How we work</Label>
+            <h2 className="mt-6 text-4xl leading-[1.08] sm:text-5xl">No surprises. Everything in writing.</h2>
           </Reveal>
-        </section>
-      </main>
+          <ol className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {ENGAGEMENT_STEPS.map((step, index) => (
+              <Reveal as="li" key={step.title} delay={index * 80} className="border-t-2 border-ink-900 pt-6">
+                <span className="sx-label text-brass-600">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="mt-4 text-2xl">{step.title}</h3>
+                <p className="mt-3 text-[0.9375rem] leading-7 text-slate-600">{step.detail}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-      <PublicFooter />
-    </div>
+      <CtaBand />
+    </SiteShell>
   );
 }

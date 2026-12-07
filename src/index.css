@@ -1392,3 +1392,102 @@
   position:relative; overflow:hidden; border:1px solid rgba(125,211,252,.2);
   background:radial-gradient(circle at 88% 12%,rgba(14,165,233,.3),transparent 34%),linear-gradient(122deg,#010617,#052a43 66%,#086d8c);
 }
+
+/* ==========================================================================
+   SynapVex corporate site (2026 rebuild). Everything is scoped to .sx so the
+   Learn product pages and dashboards keep their own styling.
+   ========================================================================== */
+.sx {
+  font-family: Inter, system-ui, sans-serif;
+  color: #0b1526;
+  background: #f4f5f7;
+  line-height: 1.6;
+}
+
+.sx h1, .sx h2, .sx h3, .sx h4 {
+  font-family: "Inter Tight", Inter, system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.sx p { text-wrap: pretty; }
+
+.sx-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Hairline blueprint grid — the quiet texture behind dark sections. */
+.sx-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 178, 220, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 178, 220, 0.07) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 30%, transparent 100%);
+}
+
+/* Frosted glass panel used over the glass renders. */
+.sx-glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(190, 215, 245, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+}
+
+.sx-render {
+  animation: sx-drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes sx-drift {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to   { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+}
+
+.sx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.8rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.sx-btn:active { transform: translateY(1px); }
+.sx-btn:focus-visible { outline: 2px solid #d2b06a; outline-offset: 3px; }
+.sx-btn-light { background: #fff; color: #07101f; }
+.sx-btn-light:hover { background: #e3c98b; }
+.sx-btn-dark { background: #07101f; color: #fff; }
+.sx-btn-dark:hover { background: #1b3152; }
+.sx-btn-ghost { border: 1px solid rgba(190, 215, 245, 0.28); color: #fff; }
+.sx-btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, 0.06); }
+.sx-btn-outline { border: 1px solid #c9ced8; color: #07101f; }
+.sx-btn-outline:hover { border-color: #07101f; }
+
+.sx-input {
+  width: 100%;
+  border: 1px solid #cfd4dd;
+  border-radius: 0.5rem;
+  background: #fff;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.9375rem;
+  color: #0b1526;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.sx-input::placeholder { color: #8791a3; }
+.sx-input:focus { outline: none; border-color: #07101f; box-shadow: 0 0 0 3px rgba(184, 146, 74, 0.28); }
+
+.sx a:focus-visible, .sx button:focus-visible { outline: 2px solid #b8924a; outline-offset: 3px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-render { animation: none; }
+}

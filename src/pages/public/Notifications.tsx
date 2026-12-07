@@ -177,7 +177,7 @@ export default function Notifications() {
                       </Link>
                     )}
                     {notif.type === 'event' && (
-                      <Link to="/book-online" className="inline-flex items-center gap-1 mt-3 text-sm text-gold-600 dark:text-gold-400 font-medium hover:text-gold-700 dark:hover:text-gold-300">
+                      <Link to="/contact" className="inline-flex items-center gap-1 mt-3 text-sm text-gold-600 dark:text-gold-400 font-medium hover:text-gold-700 dark:hover:text-gold-300">
                         Book Now <ChevronRight className="w-4 h-4" />
                       </Link>
                     )}

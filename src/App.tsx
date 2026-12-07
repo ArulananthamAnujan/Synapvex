@@ -105,9 +105,10 @@ const Courses = lazy(() => import('./pages/public/Courses'));
 const CoursePreview = lazy(() => import('./pages/public/CoursePreview'));
 const About = lazy(() => import('./pages/public/About'));
 const Contact = lazy(() => import('./pages/public/Contact'));
-const BookOnline = lazy(() => import('./pages/public/BookOnline'));
 const VerifyCertificate = lazy(() => import('./pages/public/VerifyCertificate'));
-const OurMission = lazy(() => import('./pages/public/OurMission'));
+const Services = lazy(() => import('./pages/public/Services'));
+const ServiceDetail = lazy(() => import('./pages/public/ServiceDetail'));
+const Academy = lazy(() => import('./pages/public/Academy'));
 const Notifications = lazy(() => import('./pages/public/Notifications'));
 const Teach = lazy(() => import('./pages/public/Teach'));
 const TeachRegister = lazy(() => import('./pages/public/TeachRegister'));
@@ -285,9 +286,12 @@ export default function App() {
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/courses/:id" element={<CoursePreview />} />
                 <Route path="/about" element={<About />} />
-                <Route path="/our-mission" element={<OurMission />} />
+                <Route path="/services" element={<Services />} />
+                <Route path="/services/:slug" element={<ServiceDetail />} />
+                <Route path="/academy" element={<Academy />} />
+                <Route path="/our-mission" element={<Navigate to="/about" replace />} />
                 <Route path="/contact" element={<Contact />} />
-                <Route path="/book-online" element={<BookOnline />} />
+                <Route path="/book-online" element={<Navigate to="/contact" replace />} />
                 <Route path="/notifications" element={<Notifications />} />
                 <Route path="/verify/:id" element={<VerifyCertificate />} />
                 <Route path="/verify" element={<VerifyCertificate />} />

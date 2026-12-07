@@ -1,32 +1,27 @@
 import { Link } from 'react-router-dom';
-import { Compass, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import PublicHeader from '../../components/layout/PublicHeader';
 import PublicFooter from '../../components/layout/PublicFooter';
+import { Label } from '../../components/site/Site';
 
 export default function NotFound() {
   return (
-    <div className="bg-white min-h-screen flex flex-col">
+    <div className="sx flex min-h-screen flex-col !bg-ink-950 text-white">
       <PublicHeader />
-      <div className="flex-1 flex items-center justify-center pt-20 pb-16 px-4">
-        <div className="text-center max-w-md">
-          <div className="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <Compass className="w-8 h-8 text-slate-400" />
-          </div>
-          <p className="font-sans text-6xl font-bold text-slate-200 mb-2">404</p>
-          <h1 className="text-2xl font-bold text-slate-900 mb-3">Page not found</h1>
-          <p className="text-slate-500 mb-8">
-            The page you're looking for doesn't exist or has moved. Check the address, or head back to the homepage.
+      <main className="relative isolate flex flex-1 items-center px-5 pb-24 pt-[calc(72px+6rem)] sm:px-8">
+        <div className="sx-grid absolute inset-0 -z-10" aria-hidden="true" />
+        <div className="mx-auto w-full max-w-7xl">
+          <Label className="text-brass-300">Error 404</Label>
+          <h1 className="mt-6 text-5xl sm:text-7xl">Page not found.</h1>
+          <p className="mt-6 max-w-md text-lg leading-8 text-slate-300">
+            The page you are looking for does not exist or has moved.
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Link to="/" className="px-6 py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl transition-colors flex items-center gap-2">
-              <ArrowLeft className="w-4 h-4" /> Back to Home
-            </Link>
-            <Link to="/contact" className="px-6 py-3 border-2 border-slate-200 text-slate-700 font-bold rounded-xl hover:border-sky-400 hover:text-sky-600 transition-colors">
-              Contact Us
-            </Link>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link to="/" className="sx-btn sx-btn-light"><ArrowLeft className="h-4 w-4" /> Back to home</Link>
+            <Link to="/contact" className="sx-btn sx-btn-ghost">Contact us</Link>
           </div>
         </div>
-      </div>
+      </main>
       <PublicFooter />
     </div>
   );
