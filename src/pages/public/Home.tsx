@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, FileCheck2, GraduationCap, MapPin, ShieldCheck, Users } from 'lucide-react';
 import { Aurora, CtaBand, ProcessSteps, SectionHeading, SiteShell } from '../../components/site/Site';
-import HeroConsole from '../../components/site/HeroConsole';
 import ServiceExplorer from '../../components/site/ServiceExplorer';
 import Reveal from '../../components/ui/Reveal';
 import { PRODUCTS } from '../../lib/products';
@@ -53,8 +52,24 @@ export default function Home() {
               {LOCATIONS.map(location => location.city).join(' · ')}
             </p>
           </Reveal>
-          <Reveal direction="left" delay={120}>
-            <HeroConsole />
+          <Reveal direction="left" delay={120} className="relative mx-auto w-full max-w-xl pb-24 sm:pb-20 lg:max-w-none">
+            <div className="overflow-hidden rounded-[2rem] shadow-[0_50px_100px_-40px_rgba(49,46,129,0.8)] ring-1 ring-white/60">
+              <img src="/images/company/digital-ecosystem.webp" alt="" className="sx-render aspect-[5/4] w-full object-cover" />
+            </div>
+            <nav aria-label="Practice areas" className="sx-panel absolute inset-x-4 bottom-0 p-2 sm:inset-x-8">
+              <ul className="grid grid-cols-2 gap-1 sm:grid-cols-3">
+                {SERVICES.map(service => (
+                  <li key={service.slug}>
+                    <Link to={`/services/${service.slug}`} className="flex items-center gap-2.5 rounded-xl px-2.5 py-2.5 transition-colors hover:bg-slate-100">
+                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white ${service.theme.tile}`}>
+                        <service.icon className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.75} />
+                      </span>
+                      <span className="text-sm font-semibold text-slate-900">{service.short}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </Reveal>
         </div>
       </section>
