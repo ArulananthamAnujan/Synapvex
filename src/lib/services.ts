@@ -13,8 +13,28 @@ export interface ServiceGroup {
   items: string[];
 }
 
+/** Colour identity for a service. Full class names so Tailwind can see them. */
+export interface ServiceTheme {
+  tile: string;      // solid icon tile
+  soft: string;      // pale background
+  text: string;      // accent text
+  border: string;    // hover border
+  gradient: string;  // from/to pair for bands
+  wash: string;      // hero colour wash
+}
+
+const THEMES = {
+  blue:   { tile: 'bg-blue-600',    soft: 'bg-blue-50',    text: 'text-blue-700',    border: 'hover:border-blue-300',    gradient: 'from-blue-600 to-indigo-600',   wash: 'from-blue-100 via-indigo-50 to-white' },
+  rose:   { tile: 'bg-rose-500',    soft: 'bg-rose-50',    text: 'text-rose-600',    border: 'hover:border-rose-300',    gradient: 'from-rose-500 to-pink-600',     wash: 'from-rose-100 via-pink-50 to-white' },
+  teal:   { tile: 'bg-teal-500',    soft: 'bg-teal-50',    text: 'text-teal-700',    border: 'hover:border-teal-300',    gradient: 'from-teal-500 to-emerald-600',  wash: 'from-teal-100 via-emerald-50 to-white' },
+  cyan:   { tile: 'bg-cyan-500',    soft: 'bg-cyan-50',    text: 'text-cyan-700',    border: 'hover:border-cyan-300',    gradient: 'from-cyan-500 to-blue-600',     wash: 'from-cyan-100 via-sky-50 to-white' },
+  violet: { tile: 'bg-violet-600',  soft: 'bg-violet-50',  text: 'text-violet-700',  border: 'hover:border-violet-300',  gradient: 'from-violet-600 to-fuchsia-600', wash: 'from-violet-100 via-fuchsia-50 to-white' },
+  amber:  { tile: 'bg-amber-500',   soft: 'bg-amber-50',   text: 'text-amber-700',   border: 'hover:border-amber-300',   gradient: 'from-amber-500 to-orange-600',  wash: 'from-amber-100 via-orange-50 to-white' },
+} satisfies Record<string, ServiceTheme>;
+
 export interface SynapVexService {
   slug: string;
+  theme: ServiceTheme;
   name: string;
   /** Short label for menus and tight spaces. */
   short: string;
@@ -32,6 +52,7 @@ export interface SynapVexService {
 export const SERVICES: SynapVexService[] = [
   {
     slug: 'managed-it',
+    theme: THEMES.blue,
     name: 'Managed IT & Technical Support',
     short: 'Managed IT',
     icon: Headset,
@@ -56,6 +77,7 @@ export const SERVICES: SynapVexService[] = [
   },
   {
     slug: 'cybersecurity',
+    theme: THEMES.rose,
     name: 'Cybersecurity & Risk Management',
     short: 'Cybersecurity',
     icon: ShieldCheck,
@@ -91,6 +113,7 @@ export const SERVICES: SynapVexService[] = [
   },
   {
     slug: 'networking',
+    theme: THEMES.teal,
     name: 'Networking & Infrastructure',
     short: 'Networking',
     icon: Network,
@@ -114,6 +137,7 @@ export const SERVICES: SynapVexService[] = [
   },
   {
     slug: 'cloud',
+    theme: THEMES.cyan,
     name: 'Cloud & Modern Workplace',
     short: 'Cloud',
     icon: Cloud,
@@ -138,6 +162,7 @@ export const SERVICES: SynapVexService[] = [
   },
   {
     slug: 'ai-advisory',
+    theme: THEMES.violet,
     name: 'AI Advisory, Governance & Strategy',
     short: 'AI advisory',
     icon: Bot,
@@ -171,6 +196,7 @@ export const SERVICES: SynapVexService[] = [
   },
   {
     slug: 'software',
+    theme: THEMES.amber,
     name: 'Software & Digital Solutions',
     short: 'Software',
     icon: Code2,

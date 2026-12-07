@@ -1399,16 +1399,17 @@
    ========================================================================== */
 .sx {
   font-family: Inter, system-ui, sans-serif;
-  color: #0b1526;
-  background: #f4f5f7;
+  color: #101a3a;
+  background: #ffffff;
   line-height: 1.6;
 }
 
 .sx h1, .sx h2, .sx h3, .sx h4 {
   font-family: "Inter Tight", Inter, system-ui, sans-serif;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.03em;
   text-wrap: balance;
+  color: #0d1640;
 }
 
 .sx p { text-wrap: pretty; }
@@ -1421,32 +1422,74 @@
   text-transform: uppercase;
 }
 
-/* Hairline blueprint grid — the quiet texture behind dark sections. */
-.sx-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 178, 220, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 178, 220, 0.07) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 30%, transparent 100%);
+/* Brand gradient used for highlighted words and primary actions. */
+.sx-gradient-text {
+  background: linear-gradient(100deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Frosted glass panel used over the glass renders. */
+/* Soft colour wash behind heroes: blue, violet and warm amber light. */
+.sx-mesh {
+  background:
+    radial-gradient(60% 55% at 8% 0%, rgba(96, 165, 250, 0.38), transparent 70%),
+    radial-gradient(50% 50% at 95% 8%, rgba(167, 139, 250, 0.36), transparent 70%),
+    radial-gradient(45% 45% at 70% 100%, rgba(251, 191, 36, 0.22), transparent 70%),
+    radial-gradient(40% 40% at 0% 100%, rgba(45, 212, 191, 0.2), transparent 70%),
+    #f7f9ff;
+}
+
+/* Vivid band for closing calls to action and feature panels. */
+.sx-vivid {
+  background:
+    radial-gradient(55% 80% at 100% 0%, rgba(236, 72, 153, 0.55), transparent 70%),
+    radial-gradient(50% 80% at 0% 100%, rgba(34, 211, 238, 0.45), transparent 70%),
+    linear-gradient(120deg, #2563eb, #6d28d9);
+}
+
+/* Fine dotted texture layered over colour. */
+.sx-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+
+/* Frosted glass card that floats over the renders. */
 .sx-glass {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(190, 215, 245, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 30px 60px -30px rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(18px) saturate(1.3);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 40px -18px rgba(30, 58, 138, 0.45);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+
+.sx-card {
+  border-radius: 1.5rem;
+  border: 1px solid #e3e8f6;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(16, 26, 58, 0.04), 0 20px 40px -28px rgba(37, 99, 235, 0.35);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s, border-color 0.3s;
+}
+a.sx-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1px 2px rgba(16, 26, 58, 0.04), 0 34px 60px -30px rgba(79, 70, 229, 0.5);
 }
 
 .sx-render {
   animation: sx-drift 26s ease-in-out infinite alternate;
   will-change: transform;
 }
-
 @keyframes sx-drift {
   from { transform: scale(1.04) translate3d(0, 0, 0); }
   to   { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+}
+
+.sx-float { animation: sx-float 7s ease-in-out infinite; }
+.sx-float-late { animation: sx-float 8s ease-in-out -3s infinite; }
+@keyframes sx-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
 .sx-btn {
@@ -1455,39 +1498,42 @@
   justify-content: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  padding: 0.8rem 1.4rem;
-  font-size: 0.875rem;
+  padding: 0.85rem 1.5rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
+.sx-btn:hover { transform: translateY(-1px); }
 .sx-btn:active { transform: translateY(1px); }
-.sx-btn:focus-visible { outline: 2px solid #d2b06a; outline-offset: 3px; }
-.sx-btn-light { background: #fff; color: #07101f; }
-.sx-btn-light:hover { background: #e3c98b; }
-.sx-btn-dark { background: #07101f; color: #fff; }
-.sx-btn-dark:hover { background: #1b3152; }
-.sx-btn-ghost { border: 1px solid rgba(190, 215, 245, 0.28); color: #fff; }
-.sx-btn-ghost:hover { border-color: #fff; background: rgba(255, 255, 255, 0.06); }
-.sx-btn-outline { border: 1px solid #c9ced8; color: #07101f; }
-.sx-btn-outline:hover { border-color: #07101f; }
+.sx-btn-primary {
+  color: #fff;
+  background: linear-gradient(100deg, #2563eb, #7c3aed);
+  box-shadow: 0 12px 26px -12px rgba(79, 70, 229, 0.85);
+}
+.sx-btn-primary:hover { box-shadow: 0 16px 32px -12px rgba(79, 70, 229, 0.95); }
+.sx-btn-white { background: #fff; color: #1e3a8a; box-shadow: 0 12px 26px -14px rgba(15, 23, 42, 0.5); }
+.sx-btn-outline { border: 1.5px solid #cdd6ee; color: #0d1640; background: rgba(255, 255, 255, 0.7); }
+.sx-btn-outline:hover { border-color: #2563eb; color: #1d4ed8; }
+.sx-btn-onvivid { border: 1.5px solid rgba(255, 255, 255, 0.55); color: #fff; }
+.sx-btn-onvivid:hover { background: rgba(255, 255, 255, 0.14); border-color: #fff; }
 
 .sx-input {
   width: 100%;
-  border: 1px solid #cfd4dd;
-  border-radius: 0.5rem;
+  border: 1.5px solid #d5dcef;
+  border-radius: 0.75rem;
   background: #fff;
-  padding: 0.75rem 0.9rem;
+  padding: 0.8rem 1rem;
   font-size: 0.9375rem;
-  color: #0b1526;
+  color: #101a3a;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
-.sx-input::placeholder { color: #8791a3; }
-.sx-input:focus { outline: none; border-color: #07101f; box-shadow: 0 0 0 3px rgba(184, 146, 74, 0.28); }
+.sx-input::placeholder { color: #8a94b3; }
+.sx-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16); }
 
-.sx a:focus-visible, .sx button:focus-visible { outline: 2px solid #b8924a; outline-offset: 3px; border-radius: 4px; }
+.sx a:focus-visible, .sx button:focus-visible, .sx-btn:focus-visible { outline: 2px solid #7c3aed; outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sx-render { animation: none; }
+  .sx-render, .sx-float, .sx-float-late { animation: none; }
 }

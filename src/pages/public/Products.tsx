@@ -9,11 +9,11 @@ export default function Products() {
     <SiteShell>
       <PageHero
         label="Products"
-        title="Software we build, run and stand behind."
+        title={<>Software we build, run and <span className="sx-gradient-text">stand behind.</span></>}
         lead="SynapVex develops and operates its own platforms. Each one has a clear audience and an honest status: live, or still in development."
       />
 
-      <section className="bg-paper py-20 sm:py-28">
+      <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-7xl space-y-6 px-5 sm:px-8">
           {PRODUCTS.map(product => {
             const live = product.status === 'live';
@@ -21,37 +21,37 @@ export default function Products() {
               <Reveal
                 key={product.key}
                 id={product.key}
-                className="grid scroll-mt-28 overflow-hidden rounded-3xl border border-ink-900/10 bg-white lg:grid-cols-[0.85fr_1.15fr]"
+                className="sx-card grid scroll-mt-28 overflow-hidden !rounded-[2rem] lg:grid-cols-[0.85fr_1.15fr]"
               >
-                <div className="relative isolate flex min-h-[18rem] flex-col justify-between overflow-hidden bg-ink-900 p-8 text-white sm:p-10">
-                  <div className="sx-grid absolute inset-0 -z-10" aria-hidden="true" />
+                <div className={`relative isolate flex min-h-[18rem] flex-col justify-between overflow-hidden bg-gradient-to-br p-8 text-white sm:p-10 ${product.gradient}`}>
+                  <div className="sx-dots absolute inset-0 -z-10" aria-hidden="true" />
                   <div className="flex items-center justify-between">
-                    <product.icon className="h-9 w-9 text-brass-300" strokeWidth={1.25} />
-                    <span className={`sx-label flex items-center gap-2 ${live ? 'text-emerald-300' : 'text-slate-400'}`}>
-                      <span className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-emerald-400' : 'bg-slate-500'}`} />
+                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20 ring-1 ring-white/40 backdrop-blur"><product.icon className="h-8 w-8" /></span>
+                    <span className="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-800">
+                      <span className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-emerald-500' : 'bg-amber-500'}`} />
                       {live ? 'Live' : 'In development'}
                     </span>
                   </div>
                   <div>
-                    <h2 className="text-4xl sm:text-5xl">{product.name}</h2>
-                    <p className="mt-3 text-base text-slate-300">{product.tagline}</p>
+                    <h2 className="text-4xl !text-white sm:text-5xl">{product.name}</h2>
+                    <p className="mt-3 text-base text-white/85">{product.tagline}</p>
                   </div>
                 </div>
                 <div className="flex flex-col p-8 sm:p-10">
-                  <p className="text-lg leading-8 text-slate-700">{product.description}</p>
-                  <ul className="mt-8 grid gap-x-8 gap-y-3 border-t border-ink-900/10 pt-8 sm:grid-cols-2">
+                  <p className="text-lg leading-8 text-slate-600">{product.description}</p>
+                  <ul className="mt-8 grid gap-x-8 gap-y-3 border-t border-slate-200 pt-8 sm:grid-cols-2">
                     {product.features.map(feature => (
-                      <li key={feature} className="flex gap-3 text-[0.9375rem] leading-6 text-ink-800">
-                        <Check className="mt-0.5 h-5 w-5 shrink-0 text-brass-500" />
+                      <li key={feature} className="flex gap-3 text-[0.9375rem] leading-6 text-slate-700">
+                        <Check className={`mt-0.5 h-5 w-5 shrink-0 ${product.accent}`} />
                         {feature}
                       </li>
                     ))}
                   </ul>
                   <div className="mt-10">
                     {live && product.href && product.external ? (
-                      <a href={product.href} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-dark">Open {product.name} <ArrowUpRight className="h-4 w-4" /></a>
+                      <a href={product.href} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-primary">Open {product.name} <ArrowUpRight className="h-4 w-4" /></a>
                     ) : live && product.href ? (
-                      <Link to={product.href} className="sx-btn sx-btn-dark">Explore {product.name} <ArrowRight className="h-4 w-4" /></Link>
+                      <Link to={product.href} className="sx-btn sx-btn-primary">Explore {product.name} <ArrowRight className="h-4 w-4" /></Link>
                     ) : (
                       <Link to="/contact" className="sx-btn sx-btn-outline">Ask about the roadmap <ArrowRight className="h-4 w-4" /></Link>
                     )}

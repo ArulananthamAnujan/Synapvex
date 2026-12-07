@@ -19,29 +19,30 @@ const LEGAL_LINKS = [
   { label: 'Refunds', href: '/refund-policy' },
 ];
 
-const linkClass = 'text-sm text-slate-400 transition-colors hover:text-white';
+const linkClass = 'text-sm text-slate-600 transition-colors hover:text-blue-700';
 
 export default function PublicFooter() {
   return (
-    <footer className="border-t border-white/10 bg-ink-950 font-sans text-slate-400">
+    <footer className="relative bg-[#f4f6ff] font-sans text-slate-600">
+      <div className="h-1.5 bg-gradient-to-r from-blue-600 via-violet-600 to-pink-500" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-12 py-16 lg:grid-cols-[1.3fr_2fr] lg:py-20">
           <div>
             <Link to="/" className="inline-flex" aria-label="SynapVex home">
-              <MaximusLogo height={44} variant="light" brand="corporate" />
+              <MaximusLogo height={52} variant="dark" brand="corporate" />
             </Link>
             <p className="mt-6 max-w-xs text-sm leading-6">
               Managed IT, cybersecurity, cloud, AI advisory and software, delivered by one accountable team.
             </p>
             <div className="mt-8 space-y-1.5">
-              <a href="mailto:info@synapvex.com" className="block text-base font-medium text-white transition-colors hover:text-brass-300">info@synapvex.com</a>
-              <a href="tel:+8801321203140" className="block text-sm transition-colors hover:text-white">+88 01321-203140</a>
+              <a href="mailto:info@synapvex.com" className="block text-base font-semibold text-slate-950 transition-colors hover:text-blue-700">info@synapvex.com</a>
+              <a href="tel:+8801321203140" className="block text-sm transition-colors hover:text-blue-700">+88 01321-203140</a>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
             <div>
-              <p className="sx-label text-slate-500">Services</p>
+              <p className="sx-label text-violet-700">Services</p>
               <ul className="mt-4 space-y-2.5">
                 {SERVICES.map(service => (
                   <li key={service.slug}><Link to={`/services/${service.slug}`} className={linkClass}>{service.short}</Link></li>
@@ -49,7 +50,7 @@ export default function PublicFooter() {
               </ul>
             </div>
             <div>
-              <p className="sx-label text-slate-500">Products</p>
+              <p className="sx-label text-violet-700">Products</p>
               <ul className="mt-4 space-y-2.5">
                 {PRODUCTS.map(product => (
                   <li key={product.key}>
@@ -65,7 +66,7 @@ export default function PublicFooter() {
               </ul>
             </div>
             <div>
-              <p className="sx-label text-slate-500">Company</p>
+              <p className="sx-label text-violet-700">Company</p>
               <ul className="mt-4 space-y-2.5">
                 {COMPANY_LINKS.map(link => (
                   <li key={link.href}><Link to={link.href} className={linkClass}>{link.label}</Link></li>
@@ -75,11 +76,11 @@ export default function PublicFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/10 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-slate-200 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} SynapVex Technologies. {LOCATIONS.map(location => location.city).join(' · ')}</p>
           <nav className="flex gap-5" aria-label="Legal">
             {LEGAL_LINKS.map(link => (
-              <Link key={link.href} to={link.href} className="transition-colors hover:text-white">{link.label}</Link>
+              <Link key={link.href} to={link.href} className="transition-colors hover:text-blue-700">{link.label}</Link>
             ))}
           </nav>
         </div>

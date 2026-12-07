@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle, Minus, Plus } from 'lucide-react';
+import { ArrowRight, CheckCircle, Clock, Mail, MapPin, Minus, Phone, Plus } from 'lucide-react';
 import { Label, PageHero, SiteShell } from '../../components/site/Site';
 import { supabase } from '../../lib/supabase';
 import { LOCATIONS } from '../../lib/locations';
@@ -102,22 +102,23 @@ export default function Contact() {
     <SiteShell>
       <PageHero
         label="Contact"
-        title="Tell us what you are trying to change."
+        title={<>Tell us what you are <span className="sx-gradient-text">trying to change.</span></>}
         lead="Send a short brief and we will route it to the right people. No payment or account is needed to make an enquiry."
         image="/images/company/project-conversation.webp"
         imagePosition="70% 50%"
       />
 
-      <section className="bg-paper py-16 sm:py-24">
+      <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
-          <div className="rounded-3xl border border-ink-900/10 bg-white p-7 sm:p-10">
+          <div className="sx-card relative overflow-hidden p-7 sm:p-10">
+            <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-blue-600 via-violet-600 to-pink-500" aria-hidden="true" />
             {sent ? (
               <div className="py-10">
-                <CheckCircle className="h-10 w-10 text-emerald-600" strokeWidth={1.5} />
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 text-white"><CheckCircle className="h-7 w-7" /></span>
                 <h2 className="mt-6 text-3xl">Message sent.</h2>
                 <p className="mt-4 max-w-md text-base leading-7 text-slate-600">
                   Thank you. We will reply within 24 to 48 hours at{' '}
-                  <span className="font-medium text-ink-900">{form.email}</span>.
+                  <span className="font-semibold text-slate-900">{form.email}</span>.
                 </p>
                 <button
                   type="button"
@@ -133,7 +134,7 @@ export default function Contact() {
                 <form onSubmit={handleSubmit} className="mt-8 space-y-6" noValidate>
                   <div className="grid gap-6 md:grid-cols-2">
                     <div>
-                      <label htmlFor="contact-name" className="mb-2 block text-sm font-medium text-ink-900">Your name</label>
+                      <label htmlFor="contact-name" className="mb-2 block text-sm font-semibold text-slate-800">Your name</label>
                       <input
                         id="contact-name"
                         type="text"
@@ -145,7 +146,7 @@ export default function Contact() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-ink-900">Email address</label>
+                      <label htmlFor="contact-email" className="mb-2 block text-sm font-semibold text-slate-800">Email address</label>
                       <input
                         id="contact-email"
                         type="email"
@@ -159,7 +160,7 @@ export default function Contact() {
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="contact-subject" className="mb-2 block text-sm font-medium text-ink-900">What is this about?</label>
+                    <label htmlFor="contact-subject" className="mb-2 block text-sm font-semibold text-slate-800">What is this about?</label>
                     <select
                       id="contact-subject"
                       value={form.subject}
@@ -172,7 +173,7 @@ export default function Contact() {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-ink-900">Message</label>
+                    <label htmlFor="contact-message" className="mb-2 block text-sm font-semibold text-slate-800">Message</label>
                     <textarea
                       id="contact-message"
                       value={form.message}
@@ -186,7 +187,7 @@ export default function Contact() {
                   {formError && (
                     <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{formError}</p>
                   )}
-                  <button type="submit" disabled={loading} className="sx-btn sx-btn-dark disabled:opacity-60">
+                  <button type="submit" disabled={loading} className="sx-btn sx-btn-primary disabled:opacity-60">
                     {loading ? 'Sending…' : 'Send message'} <ArrowRight className="h-4 w-4" />
                   </button>
                 </form>
@@ -194,37 +195,49 @@ export default function Contact() {
             )}
           </div>
 
-          <aside className="space-y-12">
-            <div>
-              <Label className="text-brass-600">Direct</Label>
-              <div className="mt-5 space-y-1.5">
-                <a href="mailto:info@synapvex.com" className="block font-grotesk text-2xl font-medium tracking-tight text-ink-900 hover:text-brass-600">info@synapvex.com</a>
-                <a href="tel:+8801321203140" className="block text-base text-slate-600 hover:text-ink-900">+88 01321-203140</a>
-              </div>
-              <p className="mt-4 text-sm leading-6 text-slate-500">Monday to Friday, 9:00am to 6:00pm. Weekends by appointment.</p>
+          <aside className="space-y-6">
+            <div className="rounded-3xl bg-blue-50 p-7">
+              <Label className="bg-white text-blue-700">Direct</Label>
+              <ul className="mt-5 space-y-4">
+                <li className="flex items-center gap-3.5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white"><Mail className="h-5 w-5" /></span>
+                  <a href="mailto:info@synapvex.com" className="font-grotesk text-xl font-semibold tracking-tight text-[#0d1640] hover:text-blue-700">info@synapvex.com</a>
+                </li>
+                <li className="flex items-center gap-3.5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-white"><Phone className="h-5 w-5" /></span>
+                  <a href="tel:+8801321203140" className="text-base font-semibold text-slate-800 hover:text-blue-700">+88 01321-203140</a>
+                </li>
+                <li className="flex items-center gap-3.5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white"><Clock className="h-5 w-5" /></span>
+                  <p className="text-sm leading-6 text-slate-700">Monday to Friday, 9:00am to 6:00pm<br />Weekends by appointment</p>
+                </li>
+              </ul>
             </div>
 
-            <div>
-              <Label className="text-brass-600">What happens next</Label>
-              <ol className="mt-5 border-t border-ink-900/15">
+            <div className="rounded-3xl bg-violet-50 p-7">
+              <Label className="bg-white text-violet-700">What happens next</Label>
+              <ol className="mt-5 space-y-4">
                 {NEXT_STEPS.map((step, index) => (
-                  <li key={step} className="flex gap-4 border-b border-ink-900/15 py-4 text-[0.9375rem] leading-6 text-ink-800">
-                    <span className="sx-label mt-0.5 text-brass-600">{String(index + 1).padStart(2, '0')}</span>
+                  <li key={step} className="flex gap-3.5 text-[0.9375rem] leading-6 text-slate-700">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-600 text-xs font-bold text-white">{index + 1}</span>
                     {step}
                   </li>
                 ))}
               </ol>
             </div>
 
-            <div>
-              <Label className="text-brass-600">Offices</Label>
-              <ul className="mt-5 space-y-6">
+            <div className="rounded-3xl bg-teal-50 p-7">
+              <Label className="bg-white text-teal-700">Offices</Label>
+              <ul className="mt-5 space-y-5">
                 {LOCATIONS.map(location => (
-                  <li key={location.key}>
-                    <p className="font-grotesk text-lg font-medium tracking-tight text-ink-900">{location.city}, {location.country}</p>
-                    <address className="mt-1 text-sm not-italic leading-6 text-slate-600">
-                      {location.lines.map(line => <span key={line} className="block">{line}</span>)}
-                    </address>
+                  <li key={location.key} className="flex gap-3.5">
+                    <MapPin className="mt-1 h-5 w-5 shrink-0 text-teal-600" />
+                    <div>
+                      <p className="font-grotesk text-lg font-semibold tracking-tight text-[#0d1640]">{location.city}, {location.country}</p>
+                      <address className="mt-0.5 text-sm not-italic leading-6 text-slate-600">
+                        {location.lines.map(line => <span key={line} className="block">{line}</span>)}
+                      </address>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -234,27 +247,29 @@ export default function Contact() {
       </section>
 
       {faqs.length > 0 && (
-        <section className="bg-white py-20 sm:py-28">
-          <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
-            <div>
-              <Label className="text-brass-600">Common questions</Label>
-              <h2 className="mt-6 text-4xl leading-[1.08]">Frequently asked.</h2>
+        <section className="bg-[#f4f6ff] py-20 sm:py-28">
+          <div className="mx-auto max-w-3xl px-5 sm:px-8">
+            <div className="text-center">
+              <Label className="bg-white text-blue-700 shadow-sm">Common questions</Label>
+              <h2 className="mt-5 text-4xl leading-[1.08]">Frequently asked.</h2>
             </div>
-            <ul className="border-t border-ink-900/15">
+            <ul className="mt-10 space-y-3">
               {faqs.map(faq => {
                 const open = openFaq === faq.id;
                 return (
-                  <li key={faq.id} className="border-b border-ink-900/15">
+                  <li key={faq.id} className="sx-card !rounded-2xl">
                     <button
                       type="button"
                       onClick={() => setOpenFaq(open ? null : faq.id)}
                       aria-expanded={open}
-                      className="flex w-full items-center justify-between gap-6 py-5 text-left font-grotesk text-lg font-medium tracking-tight text-ink-900"
+                      className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left font-grotesk text-lg font-semibold tracking-tight text-[#0d1640]"
                     >
                       {faq.question}
-                      {open ? <Minus className="h-5 w-5 shrink-0" /> : <Plus className="h-5 w-5 shrink-0 text-slate-400" />}
+                      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${open ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-700'}`}>
+                        {open ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                      </span>
                     </button>
-                    {open && <p className="max-w-2xl pb-6 text-base leading-7 text-slate-600">{faq.answer}</p>}
+                    {open && <p className="px-6 pb-6 text-base leading-7 text-slate-600">{faq.answer}</p>}
                   </li>
                 );
               })}
