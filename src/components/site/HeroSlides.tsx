@@ -9,10 +9,10 @@ import { ArrowRight, Pause, Play } from 'lucide-react';
  * public/images/hero or edit this list.
  */
 const SLIDES = [
-  { src: '/images/hero/support.webp', position: '42% 40%', label: 'Managed IT & Technical Support', detail: 'A helpdesk your people can actually reach', href: '/services/managed-it' },
-  { src: '/images/hero/teach.webp', position: '62% 40%', label: 'SynapVex Learn', detail: 'Create, brand and sell your courses', href: '/products/learn' },
-  { src: '/images/hero/team.webp', position: '48% 40%', label: 'AI Advisory, Governance & Strategy', detail: 'Adopt AI where it earns its place', href: '/services/ai-advisory' },
-  { src: '/images/hero/learn.webp', position: '48% 40%', label: 'SynapVex Technology Academy', detail: 'Technology and AI learning for teams', href: '/academy' },
+  { src: '/images/hero/support.webp', position: '32% 40%', label: 'Managed IT & Technical Support', detail: 'A helpdesk your people can actually reach', href: '/services/managed-it' },
+  { src: '/images/hero/teach.webp', position: '48% 35%', label: 'SynapVex Learn', detail: 'Create, brand and sell your courses', href: '/products/learn' },
+  { src: '/images/hero/team.webp', position: '24% 35%', label: 'AI Advisory, Governance & Strategy', detail: 'Adopt AI where it earns its place', href: '/services/ai-advisory' },
+  { src: '/images/hero/learn.webp', position: '36% 35%', label: 'SynapVex Technology Academy', detail: 'Technology and AI learning for teams', href: '/academy' },
 ];
 const SLIDE_MS = 6000;
 
@@ -37,8 +37,8 @@ type SlideState = ReturnType<typeof useHeroSlides>;
 export function HeroSlideBackdrop({ index }: Pick<SlideState, 'index'>) {
   return (
     <div className="absolute inset-0 -z-10 overflow-hidden bg-[#f5f6fb]" aria-hidden="true">
-      {/* Photos cover the whole hero on wide screens and the upper part on phones. */}
-      <div className="absolute inset-x-0 top-0 h-[54%] overflow-hidden lg:inset-0 lg:h-auto">
+      {/* Photos fill the right side on wide screens, clear of the headline, and the upper part on phones. */}
+      <div className="absolute inset-x-0 top-0 h-[54%] overflow-hidden lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[60%]">
         {SLIDES.map((slide, position) => (
           <img
             key={slide.src}
@@ -51,7 +51,7 @@ export function HeroSlideBackdrop({ index }: Pick<SlideState, 'index'>) {
         ))}
         {/* Soft neutral fades: the photo keeps its natural colour, the headline side stays calm. */}
         <div className="absolute inset-0 lg:hidden" style={{ background: 'linear-gradient(180deg, rgba(245,246,251,0) 55%, rgba(245,246,251,0.85) 85%, #f5f6fb 100%)' }} />
-        <div className="absolute inset-0 hidden lg:block" style={{ background: 'linear-gradient(90deg, #f5f6fb 0%, rgba(245,246,251,0.98) 34%, rgba(245,246,251,0.86) 43%, rgba(245,246,251,0.3) 55%, rgba(245,246,251,0) 66%)' }} />
+        <div className="absolute inset-0 hidden lg:block" style={{ background: 'linear-gradient(90deg, #f5f6fb 0%, rgba(245,246,251,0.75) 7%, rgba(245,246,251,0.25) 14%, rgba(245,246,251,0) 22%)' }} />
       </div>
     </div>
   );

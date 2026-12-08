@@ -32,7 +32,7 @@ export default function Home() {
       <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-[72px]">
         <HeroSlideBackdrop index={slides.index} />
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pb-5 pt-44 sm:px-8 sm:pt-56 lg:justify-center lg:pb-28 lg:pt-10">
-          <Reveal className="max-w-2xl lg:max-w-[46%]">
+          <Reveal className="max-w-2xl lg:max-w-[38%]">
             <Link to="/academy" className="group inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold text-slate-800 shadow-sm ring-1 ring-slate-200 transition-colors hover:ring-indigo-300">
               <span className="rounded-full bg-indigo-600 px-2.5 py-1 text-xs text-white">New</span>
               SynapVex Technology Academy
