@@ -1628,3 +1628,12 @@ a.sx-card:hover {
 @media (prefers-reduced-motion: reduce) {
   .sx-aurora-band i, .sx-marquee-track { animation: none; }
 }
+
+/* ---- Hero slideshow ---- */
+.sx-slide-on { animation: sx-slide-zoom 9s ease-out both; }
+@keyframes sx-slide-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.sx-slide-progress { width: 0; animation: sx-slide-progress linear forwards; }
+@keyframes sx-slide-progress { to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .sx-slide-on { animation: none; }
+}

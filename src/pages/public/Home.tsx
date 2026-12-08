@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, FileCheck2, GraduationCap, MapPin, ShieldCheck, Users } from 'lucide-react';
 import { CtaBand, ProcessSteps, SectionHeading, SiteShell } from '../../components/site/Site';
-import HeroParticles from '../../components/site/HeroParticles';
+import { HeroSlideBackdrop, HeroSlideControls, useHeroSlides } from '../../components/site/HeroSlides';
 import ServiceExplorer from '../../components/site/ServiceExplorer';
 import Reveal from '../../components/ui/Reveal';
 import { PRODUCTS } from '../../lib/products';
@@ -25,36 +25,38 @@ const STATEMENT = [
 const ACADEMY_TOPICS = ['AI at work', 'Security awareness', 'Cloud and modern workplace', 'IT support practice'];
 
 export default function Home() {
+  const slides = useHeroSlides();
   return (
     <SiteShell>
       {/* Hero */}
-      <section className="sx-mesh relative isolate overflow-hidden pt-[72px]">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-24 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1.08fr_0.92fr] lg:pb-36 lg:pt-24">
-          <Reveal className="min-w-0">
-            <Link to="/academy" className="group inline-flex items-center gap-2.5 rounded-full bg-white/80 py-1.5 pl-1.5 pr-4 text-sm font-semibold text-slate-800 shadow-sm ring-1 ring-slate-200 backdrop-blur transition-colors hover:bg-white">
+      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-white pt-[72px]">
+        <HeroSlideBackdrop index={slides.index} />
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pb-8 pt-10 sm:px-8 lg:pb-28">
+          <Reveal className="max-w-3xl lg:max-w-[44%]">
+            <Link to="/academy" className="group inline-flex items-center gap-2.5 rounded-full bg-white/85 py-1.5 pl-1.5 pr-4 text-sm font-semibold text-slate-800 shadow-sm ring-1 ring-slate-200 backdrop-blur transition-colors hover:bg-white">
               <span className="rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-2.5 py-1 text-xs text-white">New</span>
               SynapVex Technology Academy
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
-            <h1 className="sx-display mt-8">
+            <h1 className="mt-7 text-[2.75rem] font-semibold leading-[1] tracking-[-0.045em] sm:text-6xl xl:text-[4.75rem]">
               Technology run by one <span className="sx-gradient-text">accountable team.</span>
             </h1>
-            <p className="mt-8 max-w-xl text-xl leading-9 text-slate-700">
+            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-700">
               We manage, secure and modernise the systems organisations depend on:
               IT support, cybersecurity, cloud, networks, AI and software.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/contact" className="sx-btn sx-btn-primary">Talk to our team <ArrowRight className="h-4 w-4" /></Link>
               <Link to="/services" className="sx-btn sx-btn-outline">Explore services</Link>
             </div>
-            <p className="mt-10 flex items-center gap-2 text-sm font-medium text-slate-600">
+            <p className="mt-7 flex items-center gap-2 text-sm font-medium text-slate-700">
               <MapPin className="h-4 w-4 text-violet-600" />
               {LOCATIONS.map(location => location.city).join(' · ')}
             </p>
           </Reveal>
-          <Reveal direction="left" delay={120} className="min-w-0">
-            <HeroParticles />
-          </Reveal>
+        </div>
+        <div className="mx-auto w-full max-w-7xl px-5 pb-8 pt-64 sm:px-8 lg:absolute lg:inset-x-0 lg:bottom-0 lg:pt-0">
+          <HeroSlideControls {...slides} />
         </div>
       </section>
 
