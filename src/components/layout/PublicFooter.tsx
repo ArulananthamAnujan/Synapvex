@@ -84,7 +84,7 @@ export default function PublicFooter() {
           </nav>
         </div>
       </div>
-      <p className="sx-gradient-text pointer-events-none -mb-[0.22em] select-none whitespace-nowrap text-center font-grotesk text-[23vw] font-semibold leading-none tracking-[-0.06em] opacity-90" aria-hidden="true">
+      <p className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent pointer-events-none -mb-[0.22em] select-none whitespace-nowrap text-center font-grotesk text-[23vw] font-semibold leading-none tracking-[-0.06em] opacity-90" aria-hidden="true">
         SynapVex
       </p>
     </footer>

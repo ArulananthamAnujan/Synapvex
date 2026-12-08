@@ -84,11 +84,11 @@ export function PageHero({ label, title, lead, image = '/images/company/digital-
 }
 
 /** Numbered engagement steps, joined by a gradient line on wide screens. */
-export function ProcessSteps({ steps, ring = 'ring-white' }: { steps: { title: string; detail: string }[]; ring?: string }) {
-  const tones = ['bg-blue-600', 'bg-violet-600', 'bg-pink-500', 'bg-amber-500'];
+export function ProcessSteps({ steps, ring = 'ring-white', calm = false }: { steps: { title: string; detail: string }[]; ring?: string; calm?: boolean }) {
+  const tones = calm ? ['bg-indigo-600'] : ['bg-blue-600', 'bg-violet-600', 'bg-pink-500', 'bg-amber-500'];
   return (
     <ol className="relative mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      <div className="absolute left-0 right-0 top-7 hidden h-0.5 bg-gradient-to-r from-blue-500 via-violet-500 to-amber-400 lg:block" aria-hidden="true" />
+      <div className={`absolute left-0 right-0 top-7 hidden h-0.5 lg:block ${calm ? 'bg-slate-200' : 'bg-gradient-to-r from-blue-500 via-violet-500 to-amber-400'}`} aria-hidden="true" />
       {steps.map((step, index) => (
         <Reveal as="li" key={step.title} delay={index * 90} className="relative">
           <span className={`relative flex h-14 w-14 items-center justify-center rounded-2xl font-grotesk text-xl font-semibold text-white shadow-lg ring-8 ${ring} ${tones[index % tones.length]}`}>
@@ -107,6 +107,8 @@ interface CtaBandProps {
   lead?: string;
   action?: string;
   href?: string;
+  /** Single-hue band without the moving colour. */
+  calm?: boolean;
 }
 
 /** Closing band shared by every page. */
@@ -115,10 +117,11 @@ export function CtaBand({
   lead = 'A short conversation is enough for us to tell you whether we can help, and how we would go about it.',
   action = 'Start a conversation',
   href = '/contact',
+  calm = false,
 }: CtaBandProps) {
   return (
     <section className="relative isolate overflow-hidden bg-white">
-      <div className="absolute inset-0 -z-10"><Aurora fade={false} full /></div>
+      <div className={`absolute inset-0 -z-10 ${calm ? 'bg-gradient-to-br from-blue-600 to-indigo-700' : ''}`}>{!calm && <Aurora fade={false} full />}</div>
       <Reveal className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-36">
         <h2 className="sx-display max-w-4xl !text-white drop-shadow-[0_2px_20px_rgba(49,46,129,0.35)]">{title}</h2>
         <p className="mt-7 max-w-xl text-xl leading-9 text-white/90">{lead}</p>
