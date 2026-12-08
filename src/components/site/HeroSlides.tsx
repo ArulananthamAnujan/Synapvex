@@ -9,10 +9,11 @@ import { ArrowRight, Pause, Play } from 'lucide-react';
  * public/images/hero or edit this list.
  */
 const SLIDES = [
-  { src: '/images/hero/support.webp', position: '32% 40%', label: 'Managed IT & Technical Support', detail: 'A helpdesk your people can actually reach', href: '/services/managed-it' },
-  { src: '/images/hero/teach.webp', position: '48% 35%', label: 'SynapVex Learn', detail: 'Create, brand and sell your courses', href: '/products/learn' },
-  { src: '/images/hero/team.webp', position: '24% 35%', label: 'AI Advisory, Governance & Strategy', detail: 'Adopt AI where it earns its place', href: '/services/ai-advisory' },
-  { src: '/images/hero/learn.webp', position: '36% 35%', label: 'SynapVex Technology Academy', detail: 'Technology and AI learning for teams', href: '/academy' },
+  { src: '/images/hero/support.webp', position: '82% 40%', label: 'Managed IT & Technical Support', detail: 'A helpdesk your people can actually reach', href: '/services/managed-it' },
+  { src: '/images/hero/teach.webp', position: '52% 40%', label: 'SynapVex Learn', detail: 'Create, brand and sell your courses', href: '/products/learn' },
+  { src: '/images/hero/pte.webp', position: '52% 40%', label: 'SynapVex PTE', detail: 'Practise and master the PTE exam', href: '/products#pte' },
+  { src: '/images/hero/team.webp', position: '78% 40%', label: 'AI Advisory, Governance & Strategy', detail: 'Adopt AI where it earns its place', href: '/services/ai-advisory' },
+  { src: '/images/hero/learn.webp', position: '88% 40%', label: 'SynapVex Technology Academy', detail: 'Technology and AI learning for teams', href: '/academy' },
 ];
 const SLIDE_MS = 6000;
 
@@ -83,7 +84,7 @@ export function HeroSlideControls({ index, setIndex, playing, setPlaying }: Slid
               onClick={() => setIndex(position)}
               className="group flex h-8 items-center"
             >
-              <span className="block h-1.5 w-12 overflow-hidden rounded-full bg-slate-200 sm:w-14">
+              <span className="block h-1.5 w-9 overflow-hidden rounded-full bg-slate-200 sm:w-12">
                 <span
                   key={`${position}-${index}-${playing}`}
                   className={`block h-full rounded-full bg-indigo-600 ${

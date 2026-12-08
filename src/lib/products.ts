@@ -31,12 +31,17 @@ export interface SynapVexProduct {
   accent: string;       // tailwind text color
   accentBg: string;     // tailwind bg color for icon chip
   gradient: string;     // card header gradient
+  /** Photo of people using the product, and where to centre its crop. */
+  image: string;
+  imagePosition: string;
   features: string[];
 }
 
 export const PRODUCTS: SynapVexProduct[] = [
   {
     key: 'learn',
+    image: '/images/hero/teach.webp',
+    imagePosition: '55% 40%',
     name: 'SynapVex Learn',
     tagline: 'Create, brand & sell your courses',
     description:
@@ -56,6 +61,8 @@ export const PRODUCTS: SynapVexProduct[] = [
   },
   {
     key: 'pte',
+    image: '/images/hero/pte.webp',
+    imagePosition: '55% 40%',
     name: 'SynapVex PTE',
     tagline: 'Practise & master the PTE exam',
     description:
@@ -76,6 +83,8 @@ export const PRODUCTS: SynapVexProduct[] = [
   },
   {
     key: 'crm',
+    image: '/images/products/crm.webp',
+    imagePosition: '70% 40%',
     name: 'SynapVex CRM',
     tagline: 'Manage clients, deals & pipeline',
     description:

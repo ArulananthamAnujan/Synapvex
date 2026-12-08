@@ -199,12 +199,12 @@ export default function Home() {
               const live = product.status === 'live';
               const body = (
                 <>
-                  <div className={`relative flex h-44 items-end justify-between overflow-hidden bg-indigo-50 p-6`}>
-                    <product.icon className="absolute -right-6 -top-6 h-40 w-40 text-indigo-200/60" strokeWidth={1} aria-hidden="true" />
-                    <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-indigo-600 shadow-sm ring-1 ring-slate-200">
-                      <product.icon className="h-7 w-7" />
+                  <div className="relative flex h-56 items-end justify-between overflow-hidden p-5">
+                    <img src={product.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: product.imagePosition }} />
+                    <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-indigo-600 shadow-md ring-1 ring-slate-200">
+                      <product.icon className="h-6 w-6" />
                     </span>
-                    <span className="relative rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 ring-1 ring-slate-200">
+                    <span className="relative rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-md ring-1 ring-slate-200">
                       <span className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle ${live ? 'bg-emerald-500' : 'bg-amber-500'}`} />
                       {live ? 'Live' : 'In development'}
                     </span>
