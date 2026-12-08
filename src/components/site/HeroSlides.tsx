@@ -36,9 +36,9 @@ type SlideState = ReturnType<typeof useHeroSlides>;
 /** The pictures themselves. Sits behind the hero content. */
 export function HeroSlideBackdrop({ index }: Pick<SlideState, 'index'>) {
   return (
-    <div className="absolute inset-0 -z-10 overflow-hidden bg-gradient-to-br from-blue-700 via-indigo-700 to-violet-700" aria-hidden="true">
+    <div className="absolute inset-0 -z-10 overflow-hidden bg-[#f5f6fb]" aria-hidden="true">
       {/* Photos cover the whole hero on wide screens and the upper part on phones. */}
-      <div className="absolute inset-x-0 top-0 h-[56%] overflow-hidden lg:inset-0 lg:h-auto">
+      <div className="absolute inset-x-0 top-0 h-[54%] overflow-hidden lg:inset-0 lg:h-auto">
         {SLIDES.map((slide, position) => (
           <img
             key={slide.src}
@@ -49,12 +49,10 @@ export function HeroSlideBackdrop({ index }: Pick<SlideState, 'index'>) {
             style={{ objectPosition: slide.position }}
           />
         ))}
-        {/* Brand colour scrims: keep the headline readable and the faces clear. */}
-        <div className="absolute inset-0 lg:hidden" style={{ background: 'linear-gradient(180deg, rgba(67,56,202,0.15) 0%, rgba(67,56,202,0) 30%, rgba(67,56,202,0.55) 72%, #4338ca 100%)' }} />
-        <div className="absolute inset-0 hidden lg:block" style={{ background: 'linear-gradient(90deg, rgba(29,78,216,0.97) 0%, rgba(67,56,202,0.93) 28%, rgba(109,40,217,0.62) 46%, rgba(124,58,237,0.12) 66%, rgba(124,58,237,0) 80%)' }} />
-        <div className="absolute inset-x-0 bottom-0 hidden h-64 bg-gradient-to-t from-violet-800/70 to-transparent lg:block" />
+        {/* Soft neutral fades: the photo keeps its natural colour, the headline side stays calm. */}
+        <div className="absolute inset-0 lg:hidden" style={{ background: 'linear-gradient(180deg, rgba(245,246,251,0) 55%, rgba(245,246,251,0.85) 85%, #f5f6fb 100%)' }} />
+        <div className="absolute inset-0 hidden lg:block" style={{ background: 'linear-gradient(90deg, #f5f6fb 0%, rgba(245,246,251,0.98) 34%, rgba(245,246,251,0.86) 43%, rgba(245,246,251,0.3) 55%, rgba(245,246,251,0) 66%)' }} />
       </div>
-      <div className="absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-b from-indigo-700/0 via-indigo-700 to-violet-700 lg:hidden" />
     </div>
   );
 }
@@ -69,12 +67,12 @@ export function HeroSlideControls({ index, setIndex, playing, setPlaying }: Slid
           <span className="block font-grotesk text-base font-semibold tracking-tight text-[#0d1640]">{slide.label}</span>
           <span className="mt-0.5 block truncate text-sm text-slate-600">{slide.detail}</span>
         </span>
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-violet-600 text-white transition-transform group-hover:translate-x-1">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white transition-transform group-hover:translate-x-1">
           <ArrowRight className="h-4 w-4" />
         </span>
       </Link>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 self-start rounded-full bg-white/90 py-1 pl-4 pr-1.5 shadow-sm ring-1 ring-slate-900/5 backdrop-blur sm:self-auto">
         <div className="flex gap-1.5" role="group" aria-label="Choose a slide">
           {SLIDES.map((item, position) => (
             <button
@@ -85,10 +83,10 @@ export function HeroSlideControls({ index, setIndex, playing, setPlaying }: Slid
               onClick={() => setIndex(position)}
               className="group flex h-8 items-center"
             >
-              <span className="block h-1.5 w-12 overflow-hidden rounded-full bg-white/35 sm:w-16">
+              <span className="block h-1.5 w-12 overflow-hidden rounded-full bg-slate-200 sm:w-14">
                 <span
                   key={`${position}-${index}-${playing}`}
-                  className={`block h-full rounded-full bg-white ${
+                  className={`block h-full rounded-full bg-indigo-600 ${
                     position < index ? 'w-full' : position === index ? (playing ? 'sx-slide-progress' : 'w-full') : 'w-0'
                   }`}
                   style={position === index && playing ? { animationDuration: `${SLIDE_MS}ms` } : undefined}
@@ -101,7 +99,7 @@ export function HeroSlideControls({ index, setIndex, playing, setPlaying }: Slid
           type="button"
           onClick={() => setPlaying(!playing)}
           aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/40 backdrop-blur transition-colors hover:bg-white/25"
+          className="flex h-9 w-9 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100 hover:text-indigo-700"
         >
           {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
         </button>

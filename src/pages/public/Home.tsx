@@ -29,29 +29,29 @@ export default function Home() {
   return (
     <SiteShell>
       {/* Hero */}
-      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-[72px] text-white">
+      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-[72px]">
         <HeroSlideBackdrop index={slides.index} />
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-5 pb-5 pt-44 sm:px-8 sm:pt-56 lg:justify-center lg:pb-28 lg:pt-10">
           <Reveal className="max-w-2xl lg:max-w-[46%]">
-            <Link to="/academy" className="group inline-flex items-center gap-2.5 rounded-full bg-white/15 py-1.5 pl-1.5 pr-4 text-sm font-semibold text-white ring-1 ring-white/30 backdrop-blur transition-colors hover:bg-white/25">
-              <span className="rounded-full bg-white px-2.5 py-1 text-xs text-indigo-700">New</span>
+            <Link to="/academy" className="group inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold text-slate-800 shadow-sm ring-1 ring-slate-200 transition-colors hover:ring-indigo-300">
+              <span className="rounded-full bg-indigo-600 px-2.5 py-1 text-xs text-white">New</span>
               SynapVex Technology Academy
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
-            <h1 className="mt-6 text-[2.75rem] font-semibold leading-[1] tracking-[-0.045em] !text-white sm:text-6xl xl:text-[4.75rem]">
+            <h1 className="mt-6 text-[2.75rem] font-semibold leading-[1] tracking-[-0.045em] text-[#0d1640] sm:text-6xl xl:text-[4.75rem]">
               Technology run by one{' '}
-              <span className="bg-gradient-to-r from-cyan-200 via-sky-100 to-pink-200 bg-clip-text text-transparent">accountable team.</span>
+              <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">accountable team.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-white/90 sm:text-lg sm:leading-8">
+            <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
               We manage, secure and modernise the systems organisations depend on:
               IT support, cybersecurity, cloud, networks, AI and software.
             </p>
             <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-              <Link to="/contact" className="sx-btn sx-btn-white !px-4 sm:!px-6">Talk to our team <ArrowRight className="h-4 w-4" /></Link>
-              <Link to="/services" className="sx-btn sx-btn-onvivid !px-4 sm:!px-6">Explore services</Link>
+              <Link to="/contact" className="sx-btn sx-btn-primary !px-4 sm:!px-6">Talk to our team <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/services" className="sx-btn sx-btn-outline !px-4 sm:!px-6">Explore services</Link>
             </div>
-            <p className="mt-6 hidden items-center gap-2 text-sm font-medium text-white/85 sm:flex">
-              <MapPin className="h-4 w-4" />
+            <p className="mt-6 hidden items-center gap-2 text-sm font-medium text-slate-600 sm:flex">
+              <MapPin className="h-4 w-4 text-indigo-600" />
               {LOCATIONS.map(location => location.city).join(' · ')}
             </p>
           </Reveal>
