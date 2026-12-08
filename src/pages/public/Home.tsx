@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, FileCheck2, GraduationCap, MapPin, ShieldCheck, Users } from 'lucide-react';
-import { Aurora, CtaBand, ProcessSteps, SectionHeading, SiteShell } from '../../components/site/Site';
-import HeroNetwork from '../../components/site/HeroNetwork';
+import { CtaBand, ProcessSteps, SectionHeading, SiteShell } from '../../components/site/Site';
+import HeroParticles from '../../components/site/HeroParticles';
 import ServiceExplorer from '../../components/site/ServiceExplorer';
 import Reveal from '../../components/ui/Reveal';
 import { PRODUCTS } from '../../lib/products';
@@ -28,8 +28,7 @@ export default function Home() {
   return (
     <SiteShell>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-white pt-[72px]">
-        <div className="absolute inset-0 -z-10"><Aurora /></div>
+      <section className="sx-mesh relative isolate overflow-hidden pt-[72px]">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-24 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1.08fr_0.92fr] lg:pb-36 lg:pt-24">
           <Reveal className="min-w-0">
             <Link to="/academy" className="group inline-flex items-center gap-2.5 rounded-full bg-white/80 py-1.5 pl-1.5 pr-4 text-sm font-semibold text-slate-800 shadow-sm ring-1 ring-slate-200 backdrop-blur transition-colors hover:bg-white">
@@ -54,7 +53,7 @@ export default function Home() {
             </p>
           </Reveal>
           <Reveal direction="left" delay={120} className="min-w-0">
-            <HeroNetwork />
+            <HeroParticles />
           </Reveal>
         </div>
       </section>
