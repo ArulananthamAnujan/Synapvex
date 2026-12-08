@@ -1628,3 +1628,52 @@ a.sx-card:hover {
 @media (prefers-reduced-motion: reduce) {
   .sx-aurora-band i, .sx-marquee-track { animation: none; }
 }
+
+/* ---- Hero network: the living logo ---- */
+.sx-network {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sx-orbit { transform-origin: 50% 50%; transform-box: view-box; animation: sx-spin 60s linear infinite; }
+.sx-orbit-reverse { animation-duration: 90s; animation-direction: reverse; }
+@keyframes sx-spin { to { transform: rotate(360deg); } }
+
+/* Glass marble: colour body, soft top highlight, coloured glow underneath. */
+.sx-orb {
+  position: relative;
+  box-shadow:
+    inset 0 -10px 22px rgba(0, 0, 0, 0.2),
+    inset 0 8px 16px rgba(255, 255, 255, 0.45),
+    0 0 0 6px rgba(255, 255, 255, 0.32),
+    0 24px 44px -12px var(--orb-glow, rgba(49, 46, 129, 0.6));
+  animation: sx-float 7s ease-in-out infinite;
+}
+.sx-orb::before {
+  content: "";
+  position: absolute;
+  left: 16%;
+  top: 9%;
+  width: 46%;
+  height: 30%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+  filter: blur(1px);
+}
+.sx-orb-core {
+  background: radial-gradient(circle at 35% 28%, #fff 0%, rgba(255, 255, 255, 0.92) 45%, rgba(238, 240, 255, 0.86) 100%);
+  box-shadow:
+    inset 0 -14px 30px rgba(99, 102, 241, 0.18),
+    0 0 0 10px rgba(255, 255, 255, 0.3),
+    0 0 0 22px rgba(255, 255, 255, 0.14),
+    0 40px 70px -20px rgba(49, 46, 129, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-orbit, .sx-orb { animation: none; }
+  .sx-network { transition: none; transform: none; }
+}
