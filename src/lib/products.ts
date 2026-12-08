@@ -41,7 +41,7 @@ export const PRODUCTS: SynapVexProduct[] = [
   {
     key: 'learn',
     image: '/images/hero/teach.webp',
-    imagePosition: '55% 40%',
+    imagePosition: '60% 40%',
     name: 'SynapVex Learn',
     tagline: 'Create, brand & sell your courses',
     description:
@@ -62,7 +62,7 @@ export const PRODUCTS: SynapVexProduct[] = [
   {
     key: 'pte',
     image: '/images/hero/pte.webp',
-    imagePosition: '55% 40%',
+    imagePosition: '60% 40%',
     name: 'SynapVex PTE',
     tagline: 'Practise & master the PTE exam',
     description:
@@ -84,7 +84,7 @@ export const PRODUCTS: SynapVexProduct[] = [
   {
     key: 'crm',
     image: '/images/products/crm.webp',
-    imagePosition: '70% 40%',
+    imagePosition: '75% 40%',
     name: 'SynapVex CRM',
     tagline: 'Manage clients, deals & pipeline',
     description:

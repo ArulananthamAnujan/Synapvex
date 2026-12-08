@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 
@@ -9,11 +9,11 @@ import { ArrowRight, Pause, Play } from 'lucide-react';
  * public/images/hero or edit this list.
  */
 const SLIDES = [
-  { src: '/images/hero/support.webp', position: '82% 40%', label: 'Managed IT & Technical Support', detail: 'A helpdesk your people can actually reach', href: '/services/managed-it' },
-  { src: '/images/hero/teach.webp', position: '52% 40%', label: 'SynapVex Learn', detail: 'Create, brand and sell your courses', href: '/products/learn' },
-  { src: '/images/hero/pte.webp', position: '52% 40%', label: 'SynapVex PTE', detail: 'Practise and master the PTE exam', href: '/products#pte' },
-  { src: '/images/hero/team.webp', position: '78% 40%', label: 'AI Advisory, Governance & Strategy', detail: 'Adopt AI where it earns its place', href: '/services/ai-advisory' },
-  { src: '/images/hero/learn.webp', position: '88% 40%', label: 'SynapVex Technology Academy', detail: 'Technology and AI learning for teams', href: '/academy' },
+  { src: '/images/hero/support.webp', position: '80% 40%', mobilePosition: '100% 40%', label: 'Managed IT & Technical Support', detail: 'A helpdesk your people can actually reach', href: '/services/managed-it' },
+  { src: '/images/hero/teach.webp', position: '52% 40%', mobilePosition: '62% 40%', label: 'SynapVex Learn', detail: 'Create, brand and sell your courses', href: '/products/learn' },
+  { src: '/images/hero/pte.webp', position: '55% 40%', mobilePosition: '64% 40%', label: 'SynapVex PTE', detail: 'Practise and master the PTE exam', href: '/products#pte' },
+  { src: '/images/hero/team.webp', position: '78% 40%', mobilePosition: '78% 40%', label: 'AI Advisory, Governance & Strategy', detail: 'Adopt AI where it earns its place', href: '/services/ai-advisory' },
+  { src: '/images/hero/learn.webp', position: '75% 40%', mobilePosition: '88% 40%', label: 'SynapVex Technology Academy', detail: 'Technology and AI learning for teams', href: '/academy' },
 ];
 const SLIDE_MS = 6000;
 
@@ -46,8 +46,8 @@ export function HeroSlideBackdrop({ index }: Pick<SlideState, 'index'>) {
             src={slide.src}
             alt=""
             loading={position === 0 ? 'eager' : 'lazy'}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] ease-out ${position === index ? 'sx-slide-on opacity-100' : 'opacity-0'}`}
-            style={{ objectPosition: slide.position }}
+            className={`absolute inset-0 h-full w-full object-cover object-[var(--pos-m)] transition-opacity duration-[1400ms] ease-out lg:object-[var(--pos)] ${position === index ? 'sx-slide-on opacity-100' : 'opacity-0'}`}
+            style={{ '--pos': slide.position, '--pos-m': slide.mobilePosition } as CSSProperties}
           />
         ))}
         {/* Soft neutral fades: the photo keeps its natural colour, the headline side stays calm. */}
